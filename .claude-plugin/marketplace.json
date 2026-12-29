@@ -1,0 +1,25 @@
+{
+  "name": "prompt-and-pray",
+  "owner": {
+    "name": "Elmira-Athena",
+    "url": "https://github.com/Elmira-Athena"
+  },
+  "description": "Fused engineering skills plugin (Superpowers + Matt Pocock's Skills For Real Engineers) for Antigravity and Claude Code.",
+  "plugins": [
+    {
+      "name": "prompt-and-pray",
+      "source": "./",
+      "version": "1.0.0",
+      "description": "22 fused engineering skills with automatic SessionStart bootstrap and upstream update checks.",
+      "category": "engineering",
+      "keywords": [
+        "skills",
+        "tdd",
+        "debugging",
+        "architecture",
+        "domain-modeling",
+        "code-review"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# SessionStart hook for prompt-and-pray plugin (Claude Code / Cursor / Copilot / Muse)
+
+set -euo pipefail
+
+case "$0" in
+  */*|*\\*) SCRIPT_DIR="${0%[/\\]*}" ;;
+  *) SCRIPT_DIR="." ;;
+esac
+PLUGIN_ROOT="${SCRIPT_DIR}/.."
+
+skill_md="${PLUGIN_ROOT}/skills/using-prompt-and-pray/SKILL.md"
+using_content="Error reading using-prompt-and-pray skill"
+if [ -r "$skill_md" ]; then
+  IFS= read -r -d '' using_content < "$skill_md" || true
+  while [[ $using_content == *$'\n' ]]; do
+    using_content="${using_content%$'\n'}"
+  done
+fi
+
+escape_for_json() {
+  local s="$1"
+  s="${s//\\/\\\\}"
+  s="${s//\"/\\\"}"
+  s="${s//$'\n'/\\n}"
+  s="${s//$'\r'/\\r}"
+  s="${s//$'\t'/\\t}"
+  escaped_out="$s"
+}
+
+escape_for_json "$using_content"
+using_escaped="$escaped_out"
+
+update_block=""
+check_script="${PLUGIN_ROOT}/skills/sync-upstream/scripts/check-updates.sh"
+if [ -r "$check_script" ]; then
+  update_raw="$(bash "$check_script" --hook 2>/dev/null || true)"
+  if [ -n "$update_raw" ]; then
+    escape_for_json "$update_raw"
+    update_block="\\n\\n<UPSTREAM_UPDATES_AVAILABLE>\\n${escaped_out}\\n</UPSTREAM_UPDATES_AVAILABLE>"
+  fi
+fi
+
+session_context="<EXTREMELY_IMPORTANT>\\nYou have prompt-and-pray.\\n\\n**Below is the full content of your 'prompt-and-pray:using-prompt-and-pray' skill - your introduction to using skills. For all other skills, use the 'Skill' tool:**\\n\\n${using_escaped}${update_block}\\n</EXTREMELY_IMPORTANT>"
+
+emit_json() {
+  trap '' PIPE
+  # shellcheck disable=SC2059
+  printf "$@" 2>/dev/null || true
+}
+
+if [ -n "${CURSOR_PLUGIN_ROOT:-}" ]; then
+  emit_json '{\n  "additional_context": "%s"\n}\n' "$session_context"
+elif [ -n "${CLAUDE_PLUGIN_ROOT:-}" ] && [ -z "${COPILOT_CLI:-}" ] && [ -z "${MUSE_PLUGIN_ROOT:-}" ]; then
+  emit_json '{\n  "hookSpecificOutput": {\n    "hookEventName": "SessionStart",\n    "additionalContext": "%s"\n  }\n}\n' "$session_context"
+elif [ -n "${MUSE_PLUGIN_ROOT:-}" ]; then
+  emit_json '{\n  "hookSpecificOutput": {\n    "hookEventName": "SessionStart",\n    "additionalContext": "%s"\n  }\n}\n' "$session_context"
+else
+  emit_json '{\n  "additionalContext": "%s"\n}\n' "$session_context"
+fi
+
+exit 0

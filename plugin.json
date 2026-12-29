@@ -1,0 +1,29 @@
+{
+  "name": "prompt-and-pray",
+  "displayName": "Prompt and Pray",
+  "version": "1.0.0",
+  "description": "Fused engineering plugin combining Superpowers discipline workflows with Matt Pocock's domain modeling, deep-module design, architecture audits, prototyping, handoff, retro, and automatic upstream update checks",
+  "logo": "assets/antigravity-logo.png",
+  "suggestedPrompts": [
+    "I've got an idea for something I'd like to build",
+    "Let's figure out why this broke",
+    "Scan this codebase for architecture deepening opportunities"
+  ],
+  "category": "Developer Tools",
+  "keywords": [
+    "skills",
+    "tdd",
+    "debugging",
+    "architecture",
+    "domain-modeling",
+    "code-review",
+    "workflows"
+  ],
+  "author": {
+    "name": "Elmira-Athena",
+    "url": "https://github.com/Elmira-Athena"
+  },
+  "homepage": "https://github.com/Elmira-Athena/prompt-and-pray",
+  "repository": "https://github.com/Elmira-Athena/prompt-and-pray",
+  "license": "MIT"
+}

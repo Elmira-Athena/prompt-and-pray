@@ -1,0 +1,45 @@
+{
+  "name": "prompt-and-pray",
+  "version": "1.0.0",
+  "description": "Fused engineering plugin for Antigravity and Claude Code combining Superpowers discipline workflows with Matt Pocock's domain modeling, deep-module design, architecture audits, prototyping, handoff, retro, and auto upstream update checks.",
+  "author": {
+    "name": "Elmira-Athena",
+    "url": "https://github.com/Elmira-Athena"
+  },
+  "homepage": "https://github.com/Elmira-Athena/prompt-and-pray",
+  "repository": "https://github.com/Elmira-Athena/prompt-and-pray",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "tdd",
+    "debugging",
+    "architecture",
+    "domain-modeling",
+    "code-review",
+    "workflows"
+  ],
+  "skills": [
+    "./skills/brainstorming",
+    "./skills/codebase-design",
+    "./skills/diagnosing-superpowers",
+    "./skills/dispatching-parallel-agents",
+    "./skills/domain-modeling",
+    "./skills/executing-plans",
+    "./skills/finishing-a-development-branch",
+    "./skills/handoff",
+    "./skills/improve-codebase-architecture",
+    "./skills/prototype",
+    "./skills/receiving-code-review",
+    "./skills/requesting-code-review",
+    "./skills/retro",
+    "./skills/subagent-driven-development",
+    "./skills/sync-upstream",
+    "./skills/systematic-debugging",
+    "./skills/test-driven-development",
+    "./skills/using-git-worktrees",
+    "./skills/using-prompt-and-pray",
+    "./skills/verification-before-completion",
+    "./skills/writing-plans",
+    "./skills/writing-skills"
+  ]
+}
