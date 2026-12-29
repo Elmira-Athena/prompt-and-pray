@@ -66,7 +66,11 @@ windows so one axis never masks the other:
    - **Spec Axis:** pass the diff, commit list, and the originating spec/plan/issue.
      Report: (a) missing or partial requirements, (b) unrequested scope creep,
      (c) implemented requirements that look wrong — quoting the spec line
-     for each finding. (Skip if no spec exists and note it.)
+     for each finding. Treat the spec as a **vision document** (silence on
+     an obvious user expectation is not permission; grade by user impact),
+     and end with a **`Declined to judge`** list (one line per out-of-spec
+     behavior set aside, with reason, so the coordinator rules on each line
+     and nothing is dropped silently). (Skip if no spec exists and note it.)
 3. **Aggregate without merging:** present findings under separate
    `## Standards` and `## Spec` headings. End with a one-line count and
    worst issue *within each axis* — never rerank across axes.
