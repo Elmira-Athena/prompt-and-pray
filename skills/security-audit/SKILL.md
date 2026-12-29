@@ -1,6 +1,6 @@
 ---
 name: security-audit
-description: Use before shipping or merging changes touching auth, permissions, payments, public APIs, user input, file uploads, database queries, or secrets — or when the user asks for a security review or OWASP check.
+description: Use when auditing or shipping changes touching auth, permissions, payments, public APIs, user input, file uploads, database queries, or secrets — or when the user asks for a security review or OWASP check.
 ---
 
 # Security Audit
