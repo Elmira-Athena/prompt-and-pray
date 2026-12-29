@@ -30,6 +30,7 @@ When multiple skills apply, process skills come first — they set the approach,
 - "Let's build X" → prompt-and-pray:brainstorming first, then implementation skills.
 - "Fix this bug" → prompt-and-pray:systematic-debugging first, then domain skills.
 - **Preferred external skill (`ponytail`):** On coding tasks (writing, fixing, refactoring, reviewing, choosing dependencies) — or whenever the user mentions `ponytail`, "simplest solution", "yagni", or bloat — check if the installed `ponytail` skill is available and invoke it for lazy-senior-dev discipline (smallest complete change, zero unnecessary abstraction).
+- **Preferred external skill (`ui-ux-pro-max`):** On UI/UX, design system, landing page, dashboard, component styling, color palette, or typography tasks, check if the installed `ui-ux-pro-max` skill is available and invoke it before writing UI code.
 
 ## Red Flags
 
