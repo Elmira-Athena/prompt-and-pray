@@ -32,6 +32,7 @@
     "./skills/receiving-code-review",
     "./skills/requesting-code-review",
     "./skills/retro",
+    "./skills/security-audit",
     "./skills/subagent-driven-development",
     "./skills/sync-upstream",
     "./skills/systematic-debugging",

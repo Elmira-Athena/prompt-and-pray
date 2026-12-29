@@ -38,7 +38,7 @@ claude --plugin-dir ./prompt-and-pray
 
 *(If you also have the original `superpowers` plugin installed in Claude Code, disable it to prevent duplicate triggers.)*
 
-## What's Inside (22 Skills)
+## What's Inside (23 Skills)
 
 ### Upgraded Superpowers Skills (6 fused)
 - **`brainstorming`** — Adds *Design-Tree Grilling* frontier rounds (`❓ Q1 ... ➡️ recommended answer`), fact-vs-decision separation, and inline links to `prototype` and `domain-modeling`.
@@ -48,13 +48,14 @@ claude --plugin-dir ./prompt-and-pray
 - **`finishing-a-development-branch`** — Adds the structured *PR Body* format (`Summary` visual + `Evidence` Before/After + `Merge Danger` one-way/two-way door & blast radius).
 - **`writing-skills`** — Adds *Writing for Agents* levers (Context pointers, Two loads, Leading words, Completion criteria, No-ops pruning) plus `references/writing-for-agents.md`.
 
-### New Engineering & Workflow Skills (7)
+### New Engineering & Workflow Skills (8)
 - **`domain-modeling`** — Actively build and sharpen `GLOSSARY.md` (ubiquitous language) and load-bearing `docs/adr/`.
 - **`codebase-design`** — Deep-module vocabulary (*Module, Interface, Depth, Seam, Adapter, Leverage, Locality*), deletion test, and *Design-it-twice* parallel exploration.
 - **`improve-codebase-architecture`** — Scan git hotspots for shallow modules, render a visual Before/After HTML report, and grill through the chosen refactor.
 - **`prototype`** — Throwaway prototypes: single-file HTML for logic/state validation, or toggleable UI variations on one route.
 - **`handoff`** — Compact the current session into a clean handoff doc in `$TMPDIR` with timestamp, artifact pointers, and secret redaction.
 - **`retro`** — Session retrospective targeting the agent environment (`AGENTS.md`, `CODING_STANDARDS.md`, automated guardrails, navigation pointers, tool economy, no-ops).
+- **`security-audit`** — Evidence-first pre-ship security review (OWASP, AuthN/AuthZ/IDOR, Injection, XSS/CSRF/CORS, SSRF, secrets, file uploads, and dependency CVEs).
 - **`sync-upstream`** — Checks `obra/superpowers` and `mattpocock/skills` against `upstream-state.json`, summarizes changes, and merges approved updates while preserving fusions.
 
 ### Core Superpowers Workflow Skills (9)
